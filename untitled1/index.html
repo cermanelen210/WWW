@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b241d">
+  <meta name="description" content="Vánoční pátrání po Santovi. Podívej se na mapu a přidej, kde jsi ho zahlédl.">
+  <title>Kde je Santa? — Vánoční pátrání</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sneh" aria-hidden="true">✦　　❄　　 ✧　　❄　　✦</div>
+  <header class="topbar">
+    <a class="znacka" href="#domu" aria-label="Kde je Santa, úvod"><span class="znacka-ikona">🎅</span><span>KDE JE <b>SANTA?</b></span></a>
+    <nav aria-label="Hlavní navigace"><a href="#mapa">Mapa stop</a><a href="#nabidka">Vánoční služby</a><a href="#recenze">Zprávy od elfů</a><a href="#kontakt">Kontakt</a></nav>
+    <a class="nav-cta" href="#nahlasit">＋ Nahlásit Santu</a>
+  </header>
+
+  <main id="domu">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="tecka"></span> SEVERNÍ PÓL HLÁSÍ: SÁNĚ JSOU NA CESTĚ</p>
+        <h1>Už jsi ho<br><em>zahlédl?</em></h1>
+        <p class="hero-text">Santa je někde venku a sobi jedou na plný plyn. Mrkni na čerstvé stopy z celé republiky — a až ho uvidíš ty, přidej svůj vlastní bod na mapu.</p>
+        <div class="hero-actions"><a class="button button-red" href="#mapa">Prozkoumat mapu <span>↘</span></a><a class="button button-ghost" href="#nahlasit">Mám čerstvou stopu</a></div>
+        <div class="hero-note"><span>🛷</span> Každé svědectví pomáhá elfům držet přehled.</div>
+      </div>
+      <div class="hero-stage" aria-label="Vánoční video s Andrejem Babišem a penězi na průhledném pozadí">
+        <div class="stage-glow"></div><div class="stage-label"><span class="live-dot"></span> ŽIVĚ ZE SEVERU</div>
+        <video class="babis-video" autoplay muted loop playsinline aria-label="Opakující se video Andreje Babiše s penězi na průhledném pozadí">
+          <source src="video/babis_bez_pozadi_v2.webm" type="video/webm">
+        </video>
+        <div class="stage-caption"><span>🎄</span><div><b>Vánoční speciál</b><small>Opakujeme, dokud Santa nedorazí</small></div></div>
+        <div class="spark spark-one">✦</div><div class="spark spark-two">✧</div><div class="spark spark-three">❄</div>
+      </div>
+    </section>
+
+    <section class="map-section section-wrap" id="mapa">
+      <div class="section-heading">
+        <div><p class="eyebrow">SOBÍ DISPEČINK</p><h2>Mapa posledních <em>setkání</em></h2><p class="section-intro">Každý zvoneček je jedno svědectví. Klikni na něj a zjisti, co se stalo.</p></div>
+        <div class="counter"><span class="counter-icon">📍</span><div><strong id="report-count">0</strong><small>zachycených stop</small></div></div>
+      </div>
+      <div class="map-card"><div id="map" role="application" aria-label="Mapa svědectví o Santovi"></div><div class="map-legend"><span><i></i> Santa spatřen</span><span>🖱️ Klikni na bod pro příběh</span></div></div>
+      <p class="map-hint">Klikni na mapu na místo setkání, potom otevři „Přidat svědectví“ a doplň podrobnosti.</p>
+    </section>
+
+    <section class="report-band" id="nahlasit">
+      <div class="report-emoji" aria-hidden="true">🔔</div>
+      <div><p class="eyebrow">MÁŠ ČERSTVOU STOPU?</p><h2>Viděl jsem Santu!</h2><p>Řekni elfům kde a kdy. Fotka nebo krátký příběh se počítá dvojnásob.</p></div>
+      <button class="button button-cream" id="open-form" type="button">Přidat svědectví <span>↗</span></button>
+    </section>
+
+    <section class="section-wrap offer-section" id="nabidka">
+      <div class="section-heading"><div><p class="eyebrow">ELFÍ SERVIS</p><h2>Vánoční služby <em>na míru</em></h2><p class="section-intro">Když už jsme vzhůru celou noc, zařídíme i pár věcí navíc.</p></div></div>
+      <div class="table-shell"><table><thead><tr><th>Služba</th><th>Co dostaneš</th><th>Cena</th></tr></thead><tbody>
+        <tr><td><span class="service-icon">🧭</span><b>Stopa na mapě</b></td><td>Ověření tvého místa a zápis do elfí kroniky.</td><td class="price">0 Kč</td></tr>
+        <tr><td><span class="service-icon">🛷</span><b>Sobí expres</b></td><td>Elf ti pošle upozornění na nové blízké setkání.</td><td class="price">12 perníčků</td></tr>
+        <tr><td><span class="service-icon">✨</span><b>Vánoční důkaz</b></td><td>Fotka a příběh připravené do vánočního alba.</td><td class="price">1 mandarinka</td></tr>
+        <tr><td><span class="service-icon">🎁</span><b>Komínová kontrola</b></td><td>Elf prověří, jestli se dárky vejdou. <span class="condition">Jen pro komíny širší než sob Rudolf.</span></td><td class="price">2 sušenky</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="reviews section-wrap" id="recenze">
+      <div class="section-heading"><div><p class="eyebrow">ZPRÁVY Z DÍLNY</p><h2>Co říkají <em>svědkové</em></h2></div></div>
+      <div class="review-grid">
+        <article class="review-card"><div class="stars">★★★★★</div><blockquote>„Santa mi zamával od sáňkárny a za chvíli už byl pryč. Mapa ale měla jeho stopu dřív než já stihl říct sob!“</blockquote><div class="reviewer"><span>🧣</span><div><b>Matěj, 11</b><small>svědek z Liberce</small></div></div></article>
+        <article class="review-card"><div class="stars">★★★★★</div><blockquote>„Elfí upozornění přišlo až po večeři, takže jsem prošvihla sáně. Stejně doporučuju — fotku mi přidali do mapy a je boží.“</blockquote><div class="reviewer"><span>🧤</span><div><b>Klára, 14</b><small>svědkyně z Brna</small></div></div></article>
+      </div>
+    </section>
+
+    <section class="contact section-wrap" id="kontakt"><div class="contact-card"><div><p class="eyebrow">ELFÍ POŠTA</p><h2>Jsme na příjmu <em>24/12</em></h2><p>Napiš nám, když najdeš stopu, která se na mapu nevejde.</p><a class="mail" href="mailto:elfove@kdejesanta.cz">✉ elfove@kdejesanta.cz</a><p class="phone">☎ +420 777 123 241 · Severní pól, česká pobočka</p></div><div class="order-steps"><h3>Jak nahlásit setkání</h3><ol><li><span>01</span> Klikni na „Přidat svědectví“.</li><li><span>02</span> Vyber místo a napiš, kdy jsi Santu viděl.</li><li><span>03</span> Přidej příběh nebo fotku a odešli elfům.</li></ol></div></div></section>
+  </main>
+
+  <footer><a class="znacka" href="#domu"><span class="znacka-ikona">🎅</span><span>KDE JE <b>SANTA?</b></span></a><span>Vyrobeno s kakaem, skořicí a trochou sobí magie.</span><a href="#domu">Zpátky na sever ↑</a></footer>
+
+  <dialog id="report-dialog" aria-labelledby="dialog-title"><form id="report-form"><button class="dialog-close" type="button" id="close-form" aria-label="Zavřít">×</button><p class="eyebrow">ELFÍ ZÁPISNÍK</p><h2 id="dialog-title">Kde jsi ho <em>viděl?</em></h2><p class="form-hint">Pokud ještě nemáš vybraný bod, zavři okno, klikni na místo do mapy a formulář znovu otevři.</p>
+    <label for="place">Místo <span>*</span></label><input id="place" name="place" required maxlength="100" placeholder="Začni psát adresu nebo město…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="address-suggestions" aria-expanded="false"><ul id="address-suggestions" class="address-suggestions" role="listbox" hidden></ul><small class="address-attribution">Návrhy adres: Photon · data OpenStreetMap</small><input id="lat" name="lat" type="hidden"><input id="lng" name="lng" type="hidden"><p class="chosen-place" id="chosen-place">📍 Místo zatím není vybrané</p>
+    <label for="seen-at">Kdy jsi Santu viděl? <span>*</span></label><input id="seen-at" name="seenAt" type="datetime-local" required>
+    <label for="story">Co se stalo?</label><textarea id="story" name="story" rows="3" maxlength="350" placeholder="Zamával? Letěl na saních? Napiš nám to…"></textarea>
+    <label for="photo">Fotka (nepovinná)</label><input id="photo" name="photo" type="file" accept="image/*"><p class="privacy-note">Demo verze ukládá svědectví jen do tohoto prohlížeče. Pro společnou mapu pro všechny návštěvníky je potřeba připojit server.</p>
+    <button class="button button-red submit-button" type="submit">Odeslat elfům <span>✦</span></button>
+  </form></dialog>
+
+  <dialog id="detail-dialog" aria-labelledby="detail-title"><button class="dialog-close" type="button" id="close-detail" aria-label="Zavřít">×</button><div id="detail-content"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+
+
+
